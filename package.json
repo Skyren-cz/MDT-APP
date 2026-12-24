@@ -1,0 +1,117 @@
+{
+  "name": "redline-overlay",
+  "productName": "RedLine MDT APP",
+  "version": "2.3.2",
+  "description": "RedLine MDT APP – celý web jako aplikace + volitelný průhledný overlay (mobil a dispečink) nad hrou",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack-win": "electron-packager . \\\"RedLine MDT APP\\\" --platform=win32 --arch=x64 --out=dist --overwrite --icon=icon.ico",
+    "dist": "electron-builder --win --x64 --publish never",
+    "dist-linux": "electron-builder --linux --x64 --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.0",
+    "electron-builder": "^26.15.3"
+  },
+  "author": "Redline RP",
+  "build": {
+    "appId": "cz.redline.mdtapp",
+    "productName": "RedLine MDT APP",
+    "executableName": "RedLine MDT APP",
+    "copyright": "Redline RP",
+    "directories": {
+      "output": "release"
+    },
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "buildDependenciesFromSource": false,
+    "files": [
+      "**/*",
+      "!release/**",
+      "!release-linux/**",
+      "!dist/**",
+      "!POSTUP.txt",
+      "!build/*.exe",
+      "!node_modules/uiohook-napi/{libuiohook,src}/**"
+    ],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**",
+      "node_modules/node-gyp-build/**"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Skyren-cz",
+        "repo": "MDT-APP"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "RedLine-MDT-APP-Setup.${ext}",
+      "files": [
+        "**/*",
+        "!release/**",
+        "!release-linux/**",
+        "!dist/**",
+        "!POSTUP.txt",
+        "!build/*.exe",
+        "!node_modules/uiohook-napi/{libuiohook,src}/**",
+        "!node_modules/uiohook-napi/prebuilds/{darwin-arm64,darwin-x64,linux-arm64,linux-loong64,linux-x64,win32-arm64}/**"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "shortcutName": "RedLine MDT APP",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true
+    },
+    "afterPack": "./build/after-pack.js",
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "category": "Game",
+      "synopsis": "Služba, výjezdy a vysílačka Redline RP",
+      "artifactName": "RedLine-MDT-APP.${ext}",
+      "files": [
+        "**/*",
+        "!release/**",
+        "!release-linux/**",
+        "!dist/**",
+        "!POSTUP.txt",
+        "!build/*.exe",
+        "!node_modules/uiohook-napi/{libuiohook,src}/**",
+        "!node_modules/uiohook-napi/prebuilds/{darwin-arm64,darwin-x64,linux-arm64,linux-loong64,win32-arm64,win32-x64}/**"
+      ]
+    },
+    "appImage": {
+      "artifactName": "RedLine-MDT-APP.${ext}"
+    }
+  }
+}
