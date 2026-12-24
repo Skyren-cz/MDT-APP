@@ -1,7 +1,7 @@
 {
   "name": "redline-overlay",
   "productName": "RedLine MDT APP",
-  "version": "2.3.2",
+  "version": "2.3.1",
   "description": "RedLine MDT APP – celý web jako aplikace + volitelný průhledný overlay (mobil a dispečink) nad hrou",
   "main": "main.js",
   "scripts": {

@@ -274,8 +274,8 @@ async function doLogout(notice) {
 
 /* ---------- okno aplikace (celý web jako v prohlížeči) ---------- */
 function webUserAgent() {
-    // v2.3.2: stejný jako u celé relace (přihlášení, okno aplikace i service worker), aby ho hosting viděl pořád stejně.
-    return partitionSession().getUserAgent();
+    // Web pozná okno aplikace podle RedlineApp/ (ne RedlineOverlay/ – to je jen overlay): chová se jako běžný web + sekce „Aplikace“.
+    return partitionSession().getUserAgent().replace(/\s*RedlineOverlay\/\S+/, '') + ' RedlineApp/' + app.getVersion();
 }
 function createWebWindow() {
     if (webOn()) { showWeb(); return; }
@@ -352,9 +352,7 @@ function createOverlay() {
     overlay.setAlwaysOnTop(true, 'screen-saver');
     overlay.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
     overlay.setIgnoreMouseEvents(true, { forward: true });
-    const overlayUa = partitionSession().getUserAgent().replace('RedlineApp/', 'RedlineOverlay/');
-    overlay.webContents.setUserAgent(overlayUa);
-    overlay.loadURL(overlayUrl(), { userAgent: overlayUa });
+    overlay.loadURL(overlayUrl());
     overlay.once('ready-to-show', () => overlay.show());
 
     // Vypršelá relace (web přesměruje na přihlášení - i uvnitř oken mobilu / dispečinku) -> zpět na přihlášení.
@@ -505,9 +503,9 @@ if (!gotLock) { app.quit(); } else {
         const ses = partitionSession();
         setupPermissions(ses);
         // Web pozná aplikaci podle User-Agentu (overlay a skrytý dispečink v mobilu fungují jen v ní).
-        ses.setUserAgent(ses.getUserAgent() + ' RedlineApp/' + app.getVersion());
+        ses.setUserAgent(ses.getUserAgent() + ' RedlineOverlay/' + app.getVersion());
         // Po každém spuštění se musí přihlásit znovu - staré cookies pryč.
-        try { await ses.clearStorageData({ storages: ['cookies', 'serviceworkers', 'cachestorage'] }); await ses.clearCache(); } catch (e) { /* nevadí */ }
+        try { await ses.clearStorageData({ storages: ['cookies'] }); } catch (e) { /* nevadí */ }
         createControl();
         createTray();
         globalShortcut.register('F7', toggleOverlay);

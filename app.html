@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'">
+<title>RedLine MDT APP</title>
+<style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0b1020; color: #e8edf9; font-family: Inter, 'Segoe UI', system-ui, sans-serif; }
+    body { display: flex; flex-direction: column; padding: 22px 26px; user-select: none; }
+    .head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .head img { width: 52px; height: 52px; border-radius: 12px; }
+    .head h1 { margin: 0; font-size: 20px; letter-spacing: .04em; }
+    .head small { color: #93a0bb; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 999px; background: #1b2540; margin-bottom: 18px; align-self: flex-start; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #dc2626; }
+    .badge.on { background: rgba(34,164,71,.16); color: #4ade80; }
+    .badge.on .dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .card { background: #141c33; border: 1px solid #263150; border-radius: 14px; padding: 18px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #93a0bb; margin-bottom: 12px; }
+    input[type=text], input[type=password] { width: 100%; margin-top: 5px; padding: 11px 12px; background: #0e1424; border: 1px solid #2a3558; border-radius: 9px; color: #fff; font-size: 14px; user-select: text; }
+    input:focus { outline: 2px solid #4f8cff; border-color: transparent; }
+    .chk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #cbd5f5; font-weight: 500; margin: 4px 0 14px; cursor: pointer; }
+    button { font: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: 11px 14px; font-weight: 700; font-size: 14px; color: #fff; background: #22305a; }
+    button:hover { filter: brightness(1.15); }
+    button.primary { background: #2563eb; width: 100%; padding: 13px; font-size: 15px; }
+    button.danger { background: #7f1d1d; }
+    button:disabled { opacity: .55; cursor: default; }
+    .err { background: rgba(220,38,38,.15); border: 1px solid #7f1d1d; color: #fecaca; padding: 9px 12px; border-radius: 9px; font-size: 13px; margin-bottom: 14px; user-select: text; }
+    .note { background: rgba(79,140,255,.13); border: 1px solid #1b2f78; color: #bfd3ff; padding: 9px 12px; border-radius: 9px; font-size: 13px; margin-bottom: 14px; }
+    .hint { color: #7d89a6; font-size: 12px; line-height: 1.5; margin-top: 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .grid .wide { grid-column: 1 / -1; }
+    .who { font-size: 14px; color: #cbd5f5; margin-bottom: 4px; }
+    .who b { color: #fff; }
+    .foot { margin-top: auto; padding-top: 14px; color: #5f6b87; font-size: 11px; display: flex; justify-content: space-between; }
+    [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="head">
+    <img src="icon.png" alt="">
+    <div><h1>REDLINE MDT APP</h1><small id="site">…</small></div>
+</div>
+
+<div class="badge" id="badge"><span class="dot"></span><span id="badge-text">Nepřihlášen</span></div>
+
+<!-- Přihlášení -->
+<div class="note" id="upd" hidden><span id="upd-text"></span> <button type="button" id="b-upd" class="primary" style="width:auto;padding:6px 12px;font-size:12px;margin-left:8px" hidden>Restartovat a aktualizovat</button></div>
+
+<form class="card" id="view-login" autocomplete="off">
+    <div class="note" id="note" hidden></div>
+    <div class="err" id="err" hidden></div>
+    <label>Uživatelské jméno
+        <input type="text" id="u" required autofocus spellcheck="false">
+    </label>
+    <label>Heslo
+        <input type="password" id="p" spellcheck="false">
+    </label>
+    <label class="chk"><input type="checkbox" id="remember" checked> Pamatovat si přihlašovací údaje</label>
+    <button type="submit" class="primary" id="go">Přihlásit se</button>
+    <div class="hint" id="login-hint">Po každém spuštění aplikace je potřeba se přihlásit. Jméno a heslo z minula jsou předvyplněné – stačí potvrdit.</div>
+</form>
+
+<!-- Běží -->
+<div class="card" id="view-run" hidden>
+    <div class="who">Přihlášen jako <b id="who"></b></div>
+    <div class="hint" style="margin:0 0 4px">Overlay běží nad hrou. <b>F7</b> ukáže / skryje vše, ostatní zkratky (mobil, dispečink, vysílačka, vysílání) nastavíš v menu overlaye → Nastavení.</div>
+    <div class="grid">
+        <button type="button" id="b-toggle" class="wide">Ukázat / skrýt overlay (F7)</button>
+        <button type="button" id="b-phone">📱 Mobil (F8)</button>
+        <button type="button" id="b-disp">📻 Dispečink (F9)</button>
+        <button type="button" id="b-min">Sbalit na panel</button>
+        <button type="button" id="b-out">Odhlásit se</button>
+        <button type="button" id="b-quit" class="danger wide">Ukončit aplikaci</button>
+    </div>
+    <div class="hint">Křížek okno jen sbalí na hlavní panel – aplikace běží dál. Úplně ji vypneš tlačítkem „Ukončit aplikaci“.</div>
+</div>
+
+<div class="foot"><span id="ver"></span><button type="button" id="b-quit2" style="padding:4px 10px;font-size:11px;background:transparent;color:#7d89a6" hidden>Ukončit</button></div>
+<script src="app-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+RedLine MDT APP 2.3 – jak sestavit novou verzi
+
+POZOR: aplikace se aktualizuje z GitHub repozitáře Skyren-cz/MDT-APP (nastaveno v package.json -> build.publish).
+Už nainstalované starší verze (2.2.0 a nižší) mají v sobě zapsaný starý repozitář a samy se nepřepnou - hráči si musí jednou stáhnout a nainstalovat verzi 2.3.0 z webu (stránka Stáhnout aplikaci). Od té doby se aktualizuje sama.
+Repozitář musí být veřejný, jinak aktualizace nefungují.
+
+Windows (na Windows):
+ 1) Jednou:  npm install
+ 2) Zvyš číslo verze v package.json ("version": "2.1.1" ...). Aktualizace se nabídne jen když je číslo vyšší než u hráče.
+ 3) Spusť:   npm run dist
+    Ve složce "release" vzniknou: RedLine-MDT-APP-Setup.exe, RedLine-MDT-APP-Setup.exe.blockmap, latest.yml
+
+Linux (na Linuxu):
+ 1) Jednou:  npm install
+ 2) Spusť:   npm run dist-linux
+    Ve složce "release" vznikne: RedLine-MDT-APP.AppImage a latest-linux.yml
+
+GitHub (Skyren-cz/MDT-APP) -> Releases -> Draft a new release:
+   Tag: v + číslo verze (např. v2.1.1), nahraj všechny soubory (Windows i Linux), Publish release.
+   Verze Windows a Linux musí mít stejné číslo. Hráčům se nová verze sama stáhne a nainstaluje při dalším ukončení aplikace.
+Zkouška bez instalace: npm start
